@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #10080d;
+  color: #fff5f7;
+  font-family: "Montserrat", sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================
+   GENERAL
+========================= */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 18px 5%;
+  background: rgba(16, 8, 13, 0.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffb6c8;
+  font-weight: 600;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-link {
+  color: #d8c5cb;
+  font-size: 12px;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ff9fba;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: white;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+.music-player {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1100;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 180, 200, 0.4);
+  background: rgba(55, 20, 35, 0.85);
+  color: #ffb6c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 100, 150, 0.2);
+}
+
+/* =========================
+   ALL PAGES
+========================= */
+
+.home-page,
+.soul-page,
+.memories-page,
+.little-page,
+.letter-page,
+.forever-page {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 90px;
+  overflow-x: hidden;
+}
+
+/* =========================
+   TABLET
+   769px - 1024px
+========================= */
+
+@media (max-width: 1024px) {
+
+  .navbar {
+    padding: 16px 4%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .music-player {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+/* =========================
+   MOBILE
+   0px - 768px
+========================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-inner {
+    position: relative;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: rgba(16, 8, 13, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 0 20px 20px;
+  }
+
+  /* 
+     IMPORTANT:
+     Agar React mein menu open hone par
+     .nav-links ke saath .open class lagti hai
+     to mobile menu show hoga.
+  */
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .logo {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .music-player {
+    width: 48px;
+    height: 48px;
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .home-page,
+  .soul-page,
+  .memories-page,
+  .little-page,
+  .letter-page,
+  .forever-page {
+    padding-top: 80px;
+    width: 100%;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+   0px - 480px
+========================= */
+
+@media (max-width: 480px) {
+
+  .navbar {
+    padding: 13px 15px;
+  }
+
+  .logo {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .menu-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-links {
+    top: 52px;
+    padding: 18px 15px;
+    gap: 15px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .music-player {
+    width: 45px;
+    height: 45px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .home-page,
+  .soul-page,
+  .memories-page,
+  .little-page,
+  .letter-page,
+  .forever-page {
+    padding-top: 75px;
+  }
+}
+
+/* =========================
+   VERY SMALL DEVICES
+   0px - 360px
+========================= */
+
+@media (max-width: 360px) {
+
+  .navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+
+  .music-player {
+    width: 42px;
+    height: 42px;
+  }
+}

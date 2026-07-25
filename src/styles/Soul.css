@@ -1,0 +1,667 @@
+/* =========================================
+   SOUL PAGE
+========================================= */
+
+.soul-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+
+  padding: 50px 20px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(255, 182, 193, 0.3),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(255, 105, 180, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #fff5f8 0%,
+      #ffe4ed 50%,
+      #fff0f5 100%
+    );
+
+  color: #542238;
+}
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.soul-page::before,
+.soul-page::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  pointer-events: none;
+
+  animation: soulGlow 9s ease-in-out infinite;
+}
+
+.soul-page::before {
+  width: 350px;
+  height: 350px;
+
+  top: -150px;
+  left: -120px;
+
+  background: rgba(255, 105, 180, 0.15);
+}
+
+.soul-page::after {
+  width: 400px;
+  height: 400px;
+
+  right: -150px;
+  bottom: -180px;
+
+  background: rgba(255, 192, 203, 0.22);
+
+  animation-delay: 2s;
+}
+
+@keyframes soulGlow {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.15) translate(25px, 20px);
+  }
+}
+
+/* =========================================
+   MAIN CONTENT CARD
+========================================= */
+
+.soul-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(800px, 100%);
+
+  padding: 65px 45px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  border-radius: 40px;
+
+  background: rgba(255, 255, 255, 0.58);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 30px 90px rgba(100, 30, 60, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  animation: soulCardAppear 1.2s ease forwards;
+}
+
+@keyframes soulCardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(45px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   SOUL ICON
+========================================= */
+
+.soul-icon {
+  width: 95px;
+  height: 95px;
+
+  margin: 0 auto 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 55px;
+
+  color: #d94b78;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 12px 40px rgba(217, 75, 120, 0.2),
+    0 0 0 10px rgba(217, 75, 120, 0.04),
+    0 0 0 20px rgba(217, 75, 120, 0.02);
+
+  animation:
+    soulIconFloat 4s ease-in-out infinite,
+    soulIconGlow 3s ease-in-out infinite;
+}
+
+@keyframes soulIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes soulIconGlow {
+  0%,
+  100% {
+    filter: drop-shadow(
+      0 0 5px rgba(217, 75, 120, 0.15)
+    );
+  }
+
+  50% {
+    filter: drop-shadow(
+      0 0 18px rgba(217, 75, 120, 0.4)
+    );
+  }
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.soul-content h1 {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(42px, 8vw, 75px);
+
+  line-height: 1.1;
+
+  font-weight: 500;
+
+  color: #542238;
+
+  text-shadow:
+    0 5px 20px rgba(84, 34, 56, 0.08);
+}
+
+.soul-content h1 span {
+  display: block;
+
+  margin-top: 10px;
+
+  color: #d94b78;
+
+  font-style: italic;
+
+  animation: soulTitleGlow 3s ease-in-out infinite;
+}
+
+@keyframes soulTitleGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 5px 20px rgba(217, 75, 120, 0.1);
+  }
+
+  50% {
+    text-shadow:
+      0 5px 30px rgba(217, 75, 120, 0.35);
+  }
+}
+
+/* =========================================
+   MAIN PARAGRAPHS
+========================================= */
+
+.soul-content p {
+  width: 100%;
+  max-width: 600px;
+
+  margin: 25px auto;
+
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 18px;
+
+  line-height: 2;
+
+  color: #754459;
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* =========================================
+   SOUL QUOTE
+========================================= */
+
+.soul-quote {
+  max-width: 650px !important;
+
+  margin: 35px auto 0 !important;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif !important;
+
+  font-size: 25px !important;
+
+  line-height: 1.7 !important;
+
+  font-style: italic;
+
+  font-weight: 500;
+
+  color: #d94b78 !important;
+
+  text-shadow:
+    0 5px 20px rgba(217, 75, 120, 0.1);
+
+  animation: quoteGlow 3s ease-in-out infinite;
+}
+
+@keyframes quoteGlow {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+
+    text-shadow:
+      0 5px 30px rgba(217, 75, 120, 0.3);
+  }
+}
+
+/* =========================================
+   DECORATIVE DIVIDER
+========================================= */
+
+.soul-content::before {
+  content: "♡  ✦  ♡";
+
+  display: block;
+
+  margin-bottom: 25px;
+
+  color: #d94b78;
+
+  font-size: 22px;
+
+  letter-spacing: 10px;
+
+  animation: soulHeart 2.5s ease-in-out infinite;
+}
+
+@keyframes soulHeart {
+  0%,
+  100% {
+    opacity: 0.7;
+
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   CORNER HEART
+========================================= */
+
+.soul-content::after {
+  content: "♥";
+
+  position: absolute;
+
+  top: 25px;
+  right: 30px;
+
+  color: rgba(217, 75, 120, 0.25);
+
+  font-size: 28px;
+
+  animation: cornerSoulHeart 3s ease-in-out infinite;
+}
+
+@keyframes cornerSoulHeart {
+  0%,
+  100% {
+    transform: rotate(-10deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(10deg) scale(1.15);
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1200px) {
+  .soul-page {
+    padding: 80px 40px;
+  }
+
+  .soul-content {
+    width: min(850px, 100%);
+
+    padding: 75px 65px;
+
+    border-radius: 45px;
+  }
+
+  .soul-content h1 {
+    font-size: 78px;
+  }
+
+  .soul-content p {
+    font-size: 18px;
+
+    line-height: 2;
+  }
+
+  .soul-quote {
+    font-size: 27px !important;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .soul-page {
+    padding: 60px 30px;
+  }
+
+  .soul-content {
+    width: min(800px, 100%);
+
+    padding: 60px 45px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .soul-page {
+    min-height: 100svh;
+
+    padding: 40px 16px;
+  }
+
+  .soul-content {
+    width: 100%;
+
+    padding: 50px 30px;
+
+    border-radius: 30px;
+  }
+
+  .soul-content::before {
+    font-size: 20px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 20px;
+  }
+
+  .soul-content::after {
+    top: 20px;
+    right: 25px;
+
+    font-size: 24px;
+  }
+
+  .soul-icon {
+    width: 85px;
+    height: 85px;
+
+    font-size: 48px;
+
+    margin-bottom: 25px;
+  }
+
+  .soul-content h1 {
+    font-size: clamp(38px, 8vw, 55px);
+
+    line-height: 1.2;
+  }
+
+  .soul-content p {
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    margin: 22px auto;
+  }
+
+  .soul-quote {
+    font-size: 21px !important;
+
+    line-height: 1.7 !important;
+
+    margin-top: 30px !important;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .soul-page {
+    min-height: 100svh;
+
+    padding: 25px 12px;
+  }
+
+  .soul-content {
+    width: 100%;
+
+    padding: 42px 20px;
+
+    border-radius: 25px;
+  }
+
+  .soul-content::before {
+    font-size: 18px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+  }
+
+  .soul-content::after {
+    top: 15px;
+    right: 18px;
+
+    font-size: 20px;
+  }
+
+  .soul-icon {
+    width: 75px;
+    height: 75px;
+
+    font-size: 40px;
+
+    margin-bottom: 22px;
+  }
+
+  .soul-content h1 {
+    font-size: clamp(32px, 10vw, 42px);
+
+    line-height: 1.2;
+  }
+
+  .soul-content p {
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin: 20px auto;
+  }
+
+  .soul-quote {
+    font-size: 18px !important;
+
+    line-height: 1.7 !important;
+
+    margin-top: 28px !important;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .soul-page {
+    padding: 18px 10px;
+  }
+
+  .soul-content {
+    padding: 34px 16px;
+
+    border-radius: 20px;
+  }
+
+  .soul-content::before {
+    font-size: 16px;
+
+    letter-spacing: 4px;
+  }
+
+  .soul-content::after {
+    top: 12px;
+    right: 15px;
+
+    font-size: 18px;
+  }
+
+  .soul-icon {
+    width: 68px;
+    height: 68px;
+
+    font-size: 35px;
+  }
+
+  .soul-content h1 {
+    font-size: 30px;
+  }
+
+  .soul-content p {
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+
+  .soul-quote {
+    font-size: 17px !important;
+
+    line-height: 1.65 !important;
+  }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .soul-page {
+    min-height: auto;
+
+    padding: 35px 20px;
+  }
+
+  .soul-content {
+    padding: 40px 30px;
+  }
+
+  .soul-icon {
+    width: 70px;
+    height: 70px;
+
+    font-size: 38px;
+
+    margin-bottom: 20px;
+  }
+
+  .soul-content h1 {
+    font-size: 40px;
+  }
+
+  .soul-content p {
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin: 18px auto;
+  }
+
+  .soul-quote {
+    font-size: 18px !important;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .soul-page::before,
+  .soul-page::after,
+  .soul-content,
+  .soul-content::before,
+  .soul-content::after,
+  .soul-icon,
+  .soul-content h1 span,
+  .soul-quote {
+    animation: none;
+  }
+}

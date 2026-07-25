@@ -1,0 +1,619 @@
+.forever-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(255, 182, 193, 0.3),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(255, 105, 180, 0.18),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #fff5f7 0%,
+      #ffe4ec 50%,
+      #fff0f5 100%
+    );
+
+  color: #5a2437;
+}
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+.forever-page::before,
+.forever-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: glowMove 8s ease-in-out infinite;
+}
+
+.forever-page::before {
+  width: 350px;
+  height: 350px;
+  background: rgba(255, 105, 180, 0.18);
+  top: -130px;
+  left: -120px;
+}
+
+.forever-page::after {
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 192, 203, 0.25);
+  bottom: -180px;
+  right: -120px;
+  animation-delay: 2s;
+}
+
+@keyframes glowMove {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.15) translate(25px, 20px);
+  }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.forever-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.forever-hearts span {
+  position: absolute;
+  bottom: -80px;
+  color: rgba(214, 72, 117, 0.3);
+  font-size: 35px;
+
+  animation:
+    floatHeart 10s linear infinite,
+    heartPulse 2s ease-in-out infinite;
+}
+
+.forever-hearts span:nth-child(1) {
+  left: 8%;
+  font-size: 35px;
+  animation-delay: 0s;
+}
+
+.forever-hearts span:nth-child(2) {
+  left: 28%;
+  font-size: 25px;
+  animation-delay: 2s;
+}
+
+.forever-hearts span:nth-child(3) {
+  left: 50%;
+  font-size: 45px;
+  animation-delay: 4s;
+}
+
+.forever-hearts span:nth-child(4) {
+  left: 72%;
+  font-size: 30px;
+  animation-delay: 1s;
+}
+
+.forever-hearts span:nth-child(5) {
+  left: 90%;
+  font-size: 40px;
+  animation-delay: 3s;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  80% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartPulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.15;
+  }
+}
+
+/* =========================
+   MAIN GLASS CARD
+========================= */
+
+.forever-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(700px, 100%);
+  text-align: center;
+
+  padding: 65px 45px;
+
+  border-radius: 40px;
+
+  background: rgba(255, 255, 255, 0.52);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 30px 90px rgba(145, 55, 88, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  animation: cardAppear 1.3s ease forwards;
+}
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   HEART ICON
+========================= */
+
+.forever-icon {
+  width: 100px;
+  height: 100px;
+
+  margin: 0 auto 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #d94b78;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 12px 40px rgba(217, 75, 120, 0.2),
+    0 0 0 10px rgba(217, 75, 120, 0.04),
+    0 0 0 20px rgba(217, 75, 120, 0.025);
+
+  animation:
+    iconFloat 4s ease-in-out infinite,
+    iconPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes iconPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 12px 40px rgba(217, 75, 120, 0.2),
+      0 0 0 10px rgba(217, 75, 120, 0.04);
+  }
+
+  50% {
+    box-shadow:
+      0 15px 50px rgba(217, 75, 120, 0.35),
+      0 0 0 15px rgba(217, 75, 120, 0.06);
+  }
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.forever-label {
+  margin: 0 0 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 5px;
+
+  color: #b65373;
+
+  text-transform: uppercase;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.forever-content h1 {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(40px, 7vw, 75px);
+
+  line-height: 1.1;
+
+  font-weight: 500;
+
+  color: #542238;
+
+  text-shadow:
+    0 5px 20px rgba(84, 34, 56, 0.08);
+}
+
+.forever-content h1 span {
+  display: block;
+
+  margin-top: 10px;
+
+  font-style: italic;
+
+  color: #d34d78;
+
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 5px 20px rgba(211, 77, 120, 0.1);
+  }
+
+  50% {
+    text-shadow:
+      0 5px 30px rgba(211, 77, 120, 0.35);
+  }
+}
+
+/* =========================
+   INFINITY
+========================= */
+
+.infinity {
+  margin: 35px auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #d94b78;
+
+  opacity: 0.8;
+
+  animation:
+    infinityGlow 3s ease-in-out infinite,
+    infinityFloat 4s ease-in-out infinite;
+}
+
+@keyframes infinityGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes infinityFloat {
+  0%,
+  100% {
+    filter: drop-shadow(
+      0 0 5px rgba(217, 75, 120, 0.2)
+    );
+  }
+
+  50% {
+    filter: drop-shadow(
+      0 0 15px rgba(217, 75, 120, 0.45)
+    );
+  }
+}
+
+/* =========================
+   MAIN TEXT
+========================= */
+
+.forever-text {
+  max-width: 520px;
+
+  margin: 0 auto;
+
+  font-size: 17px;
+
+  line-height: 1.9;
+
+  color: #754459;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.forever-divider {
+  margin: 35px auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 20px;
+
+  color: #d94b78;
+}
+
+.forever-divider::before,
+.forever-divider::after {
+  content: "";
+
+  width: 70px;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(217, 75, 120, 0.45)
+  );
+}
+
+.forever-divider::after {
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(217, 75, 120, 0.45)
+  );
+}
+
+.forever-divider svg {
+  width: 20px;
+  height: 20px;
+
+  animation: dividerHeart 2s ease-in-out infinite;
+}
+
+@keyframes dividerHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.forever-final {
+  margin: 0;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 21px;
+
+  line-height: 1.9;
+
+  font-style: italic;
+
+  color: #633047;
+}
+
+/* =========================
+   FOREVER LOVE
+========================= */
+
+.forever-love {
+  margin: 35px 0 0;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  color: #d13f70;
+
+  animation: loveGlow 3s ease-in-out infinite;
+}
+
+@keyframes loveGlow {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+  .forever-page {
+    padding: 25px 15px;
+  }
+
+  .forever-content {
+    padding: 50px 28px;
+
+    border-radius: 30px;
+  }
+
+  .forever-icon {
+    width: 85px;
+    height: 85px;
+
+    margin-bottom: 25px;
+  }
+
+  .forever-label {
+    font-size: 10px;
+
+    letter-spacing: 3px;
+  }
+
+  .forever-content h1 {
+    font-size: 44px;
+  }
+
+  .forever-text {
+    font-size: 15px;
+
+    line-height: 1.8;
+  }
+
+  .forever-final {
+    font-size: 18px;
+  }
+
+  .forever-love {
+    font-size: 15px;
+
+    letter-spacing: 2px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .forever-page {
+    padding: 20px 12px;
+  }
+
+  .forever-content {
+    padding: 42px 20px;
+
+    border-radius: 25px;
+  }
+
+  .forever-icon {
+    width: 75px;
+    height: 75px;
+  }
+
+  .forever-content h1 {
+    font-size: 36px;
+  }
+
+  .forever-text {
+    font-size: 14px;
+
+    line-height: 1.75;
+  }
+
+  .forever-final {
+    font-size: 17px;
+
+    line-height: 1.8;
+  }
+
+  .forever-divider {
+    margin: 28px auto;
+
+    gap: 12px;
+  }
+
+  .forever-divider::before,
+  .forever-divider::after {
+    width: 45px;
+  }
+
+  .forever-love {
+    margin-top: 28px;
+
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .forever-page::before,
+  .forever-page::after,
+  .forever-hearts span,
+  .forever-content,
+  .forever-icon,
+  .forever-content h1 span,
+  .infinity,
+  .forever-divider svg,
+  .forever-love {
+    animation: none;
+  }
+}

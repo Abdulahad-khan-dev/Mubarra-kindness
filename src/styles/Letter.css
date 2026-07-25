@@ -1,0 +1,595 @@
+/* =========================================
+   LETTER PAGE
+========================================= */
+
+.letter-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+
+  padding: 60px 20px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 182, 193, 0.3),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(255, 105, 180, 0.16),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #fff7f9 0%,
+      #ffe7ef 50%,
+      #fff0f5 100%
+    );
+
+  color: #542238;
+}
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.letter-page::before,
+.letter-page::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  pointer-events: none;
+
+  animation: letterGlow 8s ease-in-out infinite;
+}
+
+.letter-page::before {
+  width: 350px;
+  height: 350px;
+
+  top: -150px;
+  left: -120px;
+
+  background: rgba(255, 105, 180, 0.16);
+}
+
+.letter-page::after {
+  width: 400px;
+  height: 400px;
+
+  right: -150px;
+  bottom: -180px;
+
+  background: rgba(255, 192, 203, 0.22);
+
+  animation-delay: 2s;
+}
+
+@keyframes letterGlow {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.15) translate(20px, 25px);
+  }
+}
+
+/* =========================================
+   LETTER CARD
+========================================= */
+
+.letter-card {
+  position: relative;
+  z-index: 2;
+
+  width: min(750px, 100%);
+
+  padding: 60px 50px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 40px;
+
+  box-shadow:
+    0 30px 90px rgba(100, 30, 60, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  text-align: center;
+
+  animation: letterAppear 1.2s ease forwards;
+}
+
+@keyframes letterAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(45px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   DECORATIVE TOP
+========================================= */
+
+.letter-card::before {
+  content: "♡  ✦  ♡";
+
+  display: block;
+
+  margin-bottom: 22px;
+
+  color: #d94b78;
+
+  font-size: 22px;
+
+  letter-spacing: 10px;
+
+  animation: letterHeart 2.5s ease-in-out infinite;
+}
+
+@keyframes letterHeart {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.letter-card h1 {
+  margin: 0 0 35px;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(38px, 7vw, 65px);
+
+  line-height: 1.15;
+
+  font-weight: 500;
+
+  color: #542238 !important;
+
+  text-shadow:
+    0 5px 20px rgba(84, 34, 56, 0.08);
+}
+
+.letter-card h1 span {
+  color: #c83f6d !important;
+
+  font-style: italic;
+
+  display: inline-block;
+
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 5px 20px rgba(200, 63, 109, 0.1);
+  }
+
+  50% {
+    text-shadow:
+      0 5px 30px rgba(200, 63, 109, 0.35);
+  }
+}
+
+/* =========================================
+   LETTER PARAGRAPHS
+========================================= */
+
+.letter-card p {
+  width: 100%;
+  max-width: 620px;
+
+  margin: 0 auto 22px;
+
+  box-sizing: border-box;
+
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 17px;
+
+  line-height: 2;
+
+  color: #6f3f52 !important;
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+
+  white-space: normal;
+}
+
+.letter-card p:first-of-type {
+  color: #633047 !important;
+
+  font-weight: 500;
+}
+
+/* =========================================
+   SIGNATURE
+========================================= */
+
+.letter-signature {
+  margin-top: 40px;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 27px;
+
+  color: #c83f6d !important;
+
+  font-style: italic;
+
+  line-height: 1.6;
+
+  animation: signatureGlow 3s ease-in-out infinite;
+}
+
+@keyframes signatureGlow {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+
+    text-shadow:
+      0 5px 20px rgba(200, 63, 109, 0.25);
+  }
+}
+
+/* =========================================
+   DECORATIVE CORNER HEART
+========================================= */
+
+.letter-card::after {
+  content: "♥";
+
+  position: absolute;
+
+  top: 25px;
+  right: 30px;
+
+  color: rgba(200, 63, 109, 0.25);
+
+  font-size: 28px;
+
+  animation: cornerHeart 3s ease-in-out infinite;
+}
+
+@keyframes cornerHeart {
+  0%,
+  100% {
+    transform: rotate(-10deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(10deg) scale(1.15);
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1200px) {
+  .letter-page {
+    padding: 80px 40px;
+  }
+
+  .letter-card {
+    width: min(800px, 100%);
+
+    padding: 70px 60px;
+
+    border-radius: 45px;
+  }
+
+  .letter-card h1 {
+    font-size: 68px;
+  }
+
+  .letter-card p {
+    font-size: 18px;
+
+    line-height: 2;
+  }
+
+  .letter-signature {
+    font-size: 29px;
+  }
+}
+
+/* =========================================
+   LAPTOP / DESKTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .letter-page {
+    padding: 60px 30px;
+  }
+
+  .letter-card {
+    width: min(750px, 100%);
+
+    padding: 60px 45px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .letter-page {
+    min-height: 100svh;
+
+    padding: 40px 16px;
+
+    align-items: center;
+  }
+
+  .letter-card {
+    width: 100%;
+
+    padding: 48px 30px;
+
+    border-radius: 30px;
+  }
+
+  .letter-card::before {
+    font-size: 20px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 20px;
+  }
+
+  .letter-card::after {
+    top: 20px;
+    right: 25px;
+
+    font-size: 24px;
+  }
+
+  .letter-card h1 {
+    font-size: clamp(36px, 8vw, 50px);
+
+    line-height: 1.2;
+
+    margin-bottom: 28px;
+  }
+
+  .letter-card p {
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    margin-bottom: 18px;
+  }
+
+  .letter-signature {
+    margin-top: 30px;
+
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .letter-page {
+    min-height: 100svh;
+
+    padding: 25px 12px;
+
+    align-items: center;
+  }
+
+  .letter-card {
+    width: 100%;
+
+    padding: 42px 20px;
+
+    border-radius: 25px;
+  }
+
+  .letter-card::before {
+    font-size: 18px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+  }
+
+  .letter-card::after {
+    top: 15px;
+    right: 18px;
+
+    font-size: 20px;
+  }
+
+  .letter-card h1 {
+    font-size: clamp(32px, 10vw, 40px);
+
+    line-height: 1.2;
+
+    margin-bottom: 24px;
+
+    overflow-wrap: break-word;
+  }
+
+  .letter-card p {
+    width: 100%;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 16px;
+
+    color: #6f3f52 !important;
+  }
+
+  .letter-signature {
+    margin-top: 25px;
+
+    font-size: 20px;
+
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .letter-page {
+    padding: 18px 10px;
+  }
+
+  .letter-card {
+    padding: 34px 16px;
+
+    border-radius: 20px;
+  }
+
+  .letter-card::before {
+    font-size: 16px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 16px;
+  }
+
+  .letter-card::after {
+    top: 12px;
+    right: 15px;
+
+    font-size: 18px;
+  }
+
+  .letter-card h1 {
+    font-size: 30px;
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+  }
+
+  .letter-card p {
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+
+  .letter-signature {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .letter-page {
+    min-height: auto;
+
+    padding: 30px 20px;
+  }
+
+  .letter-card {
+    padding: 35px 30px;
+  }
+
+  .letter-card::before {
+    margin-bottom: 15px;
+  }
+
+  .letter-card h1 {
+    font-size: 38px;
+
+    margin-bottom: 20px;
+  }
+
+  .letter-card p {
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+  .letter-signature {
+    margin-top: 20px;
+
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-page::before,
+  .letter-page::after,
+  .letter-card,
+  .letter-card::before,
+  .letter-card::after,
+  .letter-card h1 span,
+  .letter-signature {
+    animation: none;
+  }
+}
